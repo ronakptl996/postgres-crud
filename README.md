@@ -8,12 +8,13 @@ A clean, simple, and modular full-stack CRUD application located in the `postgre
 postgre/
 ├── backend/
 │   ├── prisma/
-│   │   ├── schema.prisma          # PostgreSQL models, enums & indexes
-│   │   └── seed.js                # Sample seed data
+│   │   ├── schema.prisma          # PostgreSQL models, enums & indexes (no url field in v7)
+│   │   └── seed.js                # Sample seed data (uses PrismaPg adapter)
+│   ├── prisma.config.ts           # Prisma 7 CLI config (schema, migrations, seed, DATABASE_URL)
 │   ├── src/
 │   │   ├── config/
 │   │   │   ├── env.js             # Environment variables
-│   │   │   └── prisma.js          # Singleton PrismaClient
+│   │   │   └── prisma.js          # Singleton PrismaClient with @prisma/adapter-pg
 │   │   ├── middlewares/
 │   │   │   ├── errorHandler.js    # Centralized error handler (Zod & Prisma)
 │   │   │   ├── notFound.js        # 404 handler
