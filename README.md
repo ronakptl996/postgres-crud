@@ -1,6 +1,6 @@
 # TaskFlow — Modular Full-Stack CRUD App (React + Node.js + PostgreSQL + Prisma)
 
-A clean, simple, and modular full-stack CRUD application located in the `postgre/` folder using **React (Vite)** on the frontend, **Node.js + Express** with a feature-module architecture on the backend, and **PostgreSQL** via **Prisma ORM**.
+A clean, simple, and modular full-stack **TypeScript** CRUD application located in the `postgre/` folder using **React (Vite + TS)** on the frontend, **Node.js + Express (TS)** with a feature-module architecture on the backend, and **PostgreSQL** via **Prisma ORM v7 (`7.10.1`)**.
 
 ## Folder Structure
 
@@ -9,50 +9,54 @@ postgre/
 ├── backend/
 │   ├── prisma/
 │   │   ├── schema.prisma          # PostgreSQL models, enums & indexes (no url field in v7)
-│   │   └── seed.js                # Sample seed data (uses PrismaPg adapter)
+│   │   └── seed.ts                # Sample seed data (uses PrismaPg adapter)
 │   ├── prisma.config.ts           # Prisma 7 CLI config (schema, migrations, seed, DATABASE_URL)
+│   ├── tsconfig.json
 │   ├── src/
+│   │   ├── types/express.d.ts     # Augments Express Request with req.validated
 │   │   ├── config/
-│   │   │   ├── env.js             # Environment variables
-│   │   │   └── prisma.js          # Singleton PrismaClient with @prisma/adapter-pg
+│   │   │   ├── env.ts             # Environment variables
+│   │   │   └── prisma.ts          # Singleton PrismaClient with @prisma/adapter-pg
 │   │   ├── middlewares/
-│   │   │   ├── errorHandler.js    # Centralized error handler (Zod & Prisma)
-│   │   │   ├── notFound.js        # 404 handler
-│   │   │   └── validate.js        # Zod request validator (Express 5 safe)
+│   │   │   ├── errorHandler.ts    # Centralized error handler (Zod & Prisma)
+│   │   │   ├── notFound.ts        # 404 handler
+│   │   │   └── validate.ts        # Zod request validator (Express 5 safe)
 │   │   ├── modules/
 │   │   │   └── task/              # Self-contained feature module
-│   │   │       ├── task.routes.js
-│   │   │       ├── task.controller.js
-│   │   │       ├── task.service.js
-│   │   │       └── task.validation.js
+│   │   │       ├── task.routes.ts
+│   │   │       ├── task.controller.ts
+│   │   │       ├── task.service.ts
+│   │   │       └── task.validation.ts
 │   │   ├── routes/
-│   │   │   └── index.js           # Registers /health and all module routes
+│   │   │   └── index.ts           # Registers /health and all module routes
 │   │   ├── utils/
-│   │   │   ├── ApiError.js
-│   │   │   ├── ApiResponse.js
-│   │   │   └── asyncHandler.js
-│   │   ├── app.js                 # Express app setup
-│   │   └── server.js              # Entry point & graceful shutdown
+│   │   │   ├── ApiError.ts
+│   │   │   ├── ApiResponse.ts
+│   │   │   └── asyncHandler.ts
+│   │   ├── app.ts                 # Express app setup
+│   │   └── server.ts              # Entry point & graceful shutdown
 │   ├── .env.example
 │   └── package.json
 └── frontend/
     ├── src/
     │   ├── api/
-    │   │   ├── apiClient.js       # Reusable fetch wrapper
-    │   │   └── taskApi.js         # Task API endpoints
+    │   │   ├── apiClient.ts       # Reusable typed fetch wrapper
+    │   │   └── taskApi.ts         # Task API endpoints
     │   ├── components/
-    │   │   ├── layout/Header.jsx
+    │   │   ├── layout/Header.tsx
     │   │   └── ui/                # Badge, ConfirmModal, EmptyState
     │   ├── features/
     │   │   └── tasks/             # Mirrors backend task module
     │   │       ├── components/    # TaskCard, TaskFilters, TaskForm, TaskList, TaskStats
-    │   │       ├── hooks/useTasks.js
-    │   │       └── constants.js
-    │   ├── App.jsx
+    │   │       ├── hooks/useTasks.ts
+    │   │       ├── constants.ts
+    │   │       └── types.ts
+    │   ├── App.tsx
     │   ├── index.css
-    │   └── main.jsx
+    │   └── main.tsx
     ├── .env.example
-    ├── vite.config.js             # Proxies /api -> http://localhost:5000
+    ├── tsconfig.json
+    ├── vite.config.ts             # Proxies /api -> http://localhost:5000
     └── package.json
 ```
 
@@ -127,9 +131,9 @@ To add another resource (e.g., `user` or `project`), follow the exact same patte
 
 1. **Database**: Add the model to `backend/prisma/schema.prisma` and run `npm run prisma:migrate`.
 2. **Backend**: Create `backend/src/modules/<name>/` with:
-   - `<name>.validation.js`
-   - `<name>.service.js`
-   - `<name>.controller.js`
-   - `<name>.routes.js`
-3. **Register Routes**: Mount it inside `backend/src/routes/index.js`.
-4. **Frontend**: Create `frontend/src/api/<name>Api.js` and `frontend/src/features/<name>/` with `components/`, `hooks/`, and `constants.js`.
+   - `<name>.validation.ts`
+   - `<name>.service.ts`
+   - `<name>.controller.ts`
+   - `<name>.routes.ts`
+3. **Register Routes**: Mount it inside `backend/src/routes/index.ts`.
+4. **Frontend**: Create `frontend/src/api/<name>Api.ts` and `frontend/src/features/<name>/` with `components/`, `hooks/`, `constants.ts`, and `types.ts`.
